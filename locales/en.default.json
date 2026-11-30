@@ -29,7 +29,7 @@
                   },
     "collections":  {
                         "title":  "Collections",
-                        "showing":  "Showing {{ start }}â€“{{ end }} of {{ total }}",
+                        "showing":  "Showing {{ start }}–{{ end }} of {{ total }}",
                         "empty":  "No products found in this collection.",
                         "pagination":  {
                                            "label":  "Collection pages",

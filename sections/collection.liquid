@@ -12,9 +12,11 @@
     {% assign showing_end = collection.products_count %}
   {% endif %}
 
-  <p class="collection-showing">
-    {{ 'collections.showing' | t: start: showing_start, end: showing_end, total: collection.products_count }}
-  </p>
+  {% if collection.products_count > 0 %}
+    <p class="collection-showing">
+      {{ 'collections.showing' | t: start: showing_start, end: showing_end, total: collection.products_count }}
+    </p>
+  {% endif %}
 
   <div class="collection-products">
     {% for product in collection.products %}
