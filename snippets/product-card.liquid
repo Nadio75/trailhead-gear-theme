@@ -1,0 +1,117 @@
+{% doc %}
+  Renders a reusable Trailhead Gear product card.
+
+  @param {product} product - The product to display.
+  @param {variant} variant - The variant used for the card price and badges.
+  @param {string} [loading] - Image loading strategy: eager or lazy.
+
+  @example
+  {% render 'product-card',
+    product: product,
+    variant: product.selected_or_first_available_variant,
+    loading: 'lazy'
+  %}
+{% enddoc %}
+
+{% liquid
+  assign card_loading = loading | default: 'lazy'
+  assign card_class = 'product-card'
+  assign image_alt = product.featured_image.alt | default: product.title
+  assign category_key = ''
+
+  unless variant.available
+    assign card_class = 'product-card product-card--sold-out'
+  endunless
+
+  case product.type
+    when 'Jacket'
+      assign category_key = 'products.categories.jacket'
+    when 'Tent'
+      assign category_key = 'products.categories.tent'
+    when 'Boots'
+      assign category_key = 'products.categories.boots'
+    when 'Pack'
+      assign category_key = 'products.categories.pack'
+    when 'Accessory'
+      assign category_key = 'products.categories.accessory'
+  endcase
+
+  assign is_on_sale = false
+  if variant.compare_at_price > variant.price
+    assign is_on_sale = true
+  endif
+%}
+
+<article class="{{ card_class }}">
+  <a class="product-card__link" href="{{ product.url }}">
+    <div class="product-card__image">
+      {% if product.featured_image %}
+        {{
+          product.featured_image
+          | image_url: width: 960
+          | image_tag:
+            widths: '240, 360, 480, 720, 960',
+            sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw',
+            loading: card_loading,
+            alt: image_alt
+        }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+      {% endif %}
+    </div>
+
+    <div class="product-card__content">
+      {% if category_key != blank %}
+        <p class="product-card__category">{{ category_key | t }}</p>
+      {% endif %}
+
+      <h2 class="product-card__title">{{ product.title | escape }}</h2>
+
+      {% render 'product-badges', variant: variant %}
+
+      <div class="product-card__price">
+        {% if is_on_sale %}
+          <span class="product-card__sale-price">{{ variant.price | money }}</span>
+          <s class="product-card__compare-price">{{ variant.compare_at_price | money }}</s>
+        {% else %}
+          <span>{{ variant.price | money }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </a>
+</article>
+
+{% stylesheet %}
+  .product-card {
+    min-width: 0;
+  }
+
+  .product-card__link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .product-card__image img,
+  .product-card__placeholder {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  .product-card--sold-out .product-card__image img {
+    filter: grayscale(100%);
+    opacity: 0.55;
+  }
+
+  .product-card__title {
+    overflow-wrap: anywhere;
+  }
+
+  .product-card__category {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+{% endstylesheet %}

@@ -1,0 +1,33 @@
+
+{% doc %}
+  Renders sale, sold-out and low-stock badges for a product variant.
+
+@param {variant} variant - The variant represented by the card or product page.
+  @example
+  {% render 'product-badges', variant: product.selected_or_first_available_variant %}
+{% enddoc %}
+
+{% liquid
+  assign low_stock_threshold = 5
+  assign is_on_sale = false
+
+  if variant.compare_at_price > variant.price
+    assign is_on_sale = true
+  endif
+%}
+
+{% if is_on_sale %}
+  <span class="badge badge--sale">
+    {{ 'products.badges.sale' | t }}
+  </span>
+{% endif %}
+
+{% if variant.available == false %}
+  <span class="badge badge--sold-out">
+    {{ 'products.badges.sold_out' | t }}
+  </span>
+{% elsif variant.inventory_management != blank and variant.inventory_policy == 'deny' and variant.inventory_quantity > 0 and variant.inventory_quantity < low_stock_threshold %}
+  <span class="badge badge--low-stock">
+    {{ 'products.badges.low_stock' | t: count: variant.inventory_quantity }}
+  </span>
+{% endif %}

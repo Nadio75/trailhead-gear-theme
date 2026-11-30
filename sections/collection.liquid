@@ -1,41 +1,123 @@
 {% comment %}
-  This section is used in the collection template to render collection page
-  listing all products within a collection.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/collection
+  Displays a paginated collection using reusable Trailhead Gear product cards.
 {% endcomment %}
 
-<h1>{{ collection.title }}</h1>
+<h1>{{ collection.title | escape }}</h1>
 
-<div class="collection-products">
-  {% paginate collection.products by 20 %}
+{% paginate collection.products by 12 %}
+
+  {% assign showing_start = paginate.current_offset | plus: 1 %}
+  {% assign showing_end = paginate.current_offset | plus: paginate.page_size %}
+  {% if showing_end > collection.products_count %}
+    {% assign showing_end = collection.products_count %}
+  {% endif %}
+
+  <p class="collection-showing">
+    {{ 'collections.showing' | t: start: showing_start, end: showing_end, total: collection.products_count }}
+  </p>
+
+  <div class="collection-products">
     {% for product in collection.products %}
-      <div class="collection-product">
-        {% if product.featured_image %}
-          {% render 'image',
-            class: 'collection-product__image',
-            image: product.featured_image,
-            url: product.url,
-            width: 400,
-            height: 400,
-            crop: 'center'
-          %}
-        {% endif %}
-        <div class="collection-product__content">
-          <p>{{ product.title | escape | link_to: product.url }}</p>
-          <p>{{ product.price | money }}</p>
-        </div>
-      </div>
-    {% endfor %}
+      {% assign current_variant = product.selected_or_first_available_variant %}
+      {% assign image_loading = 'lazy' %}
 
-    {{ paginate | default_pagination }}
-  {% endpaginate %}
-</div>
+      {% if forloop.index <= 4 %}
+        {% assign image_loading = 'eager' %}
+      {% endif %}
+
+      {% render 'product-card',
+        product: product,
+        variant: current_variant,
+        loading: image_loading
+      %}
+    {% else %}
+      <p class="collection-empty">
+        {{ 'collections.empty' | t }}
+      </p>
+    {% endfor %}
+  </div>
+
+  {% if paginate.pages > 1 %}
+    <nav class="collection-pagination" aria-label="{{ 'collections.pagination.label' | t }}">
+      <ul>
+        {% if paginate.previous %}
+          <li>
+            <a href="{{ paginate.previous.url }}" aria-label="{{ 'collections.pagination.previous' | t }}">
+              {{ 'collections.pagination.previous' | t }}
+            </a>
+          </li>
+        {% endif %}
+
+        {% for part in paginate.parts %}
+          <li>
+            {% if part.is_link %}
+              <a href="{{ part.url }}" aria-label="Page {{ part.title }}">
+                {{ part.title }}
+              </a>
+            {% else %}
+              <span
+                {% if part.title == paginate.current_page %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{ part.title }}
+              </span>
+            {% endif %}
+          </li>
+        {% endfor %}
+
+        {% if paginate.next %}
+          <li>
+            <a href="{{ paginate.next.url }}" aria-label="{{ 'collections.pagination.next' | t }}">
+              {{ 'collections.pagination.next' | t }}
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+
+{% endpaginate %}
 
 {% stylesheet %}
   .collection-products {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  .collection-showing {
+    margin-block: 1rem;
+  }
+
+  .collection-pagination ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .collection-pagination a {
+    text-decoration: underline;
+  }
+
+  .collection-pagination [aria-current='page'] {
+    font-weight: bold;
+    text-decoration: underline;
+  }
+
+  @media screen and (min-width: 750px) {
+    .collection-products {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media screen and (min-width: 990px) {
+    .collection-products {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
   }
 {% endstylesheet %}
 
