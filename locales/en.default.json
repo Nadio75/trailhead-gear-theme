@@ -87,6 +87,7 @@
                                         "boots":  "Boots",
                                         "pack":  "Pack",
                                         "accessory":  "Accessory"
-                                    }
+                                    },
+                     "related_products":  "Also in this collection"
                  }
 }

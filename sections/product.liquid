@@ -1,45 +1,201 @@
 {% comment %}
-  This section is used in the product template to render product page with
-  media, content, and add-to-cart form.
-
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/product
+  Displays product media, selected variant details, purchase form,
+  inventory badges and up to four related products.
 {% endcomment %}
 
-<div class="product-images">
-  {% for image in product.images %}
-    {% render 'image', class: 'product-image', image: image %}
+{% assign current_variant = product.selected_or_first_available_variant %}
+{% assign related_collection = product.collections.first %}
+{% assign related_count = 0 %}
+
+{% if related_collection != blank %}
+  {% for related_product in related_collection.products %}
+    {% unless related_product.id == product.id %}
+      {% assign related_count = related_count | plus: 1 %}
+    {% endunless %}
+
+    {% if related_count >= 4 %}
+      {% break %}
+    {% endif %}
   {% endfor %}
-</div>
+{% endif %}
 
-<div class="product-info">
-  <h1>{{ product.title }}</h1>
-  <p>{{ product.price | money }}</p>
-  <p>{{ product.description }}</p>
-</div>
+<div class="product-page" data-product-page>
+  <div class="product-images">
+    {% for image in product.images %}
+      {% render 'image', class: 'product-image', image: image %}
+    {% endfor %}
+  </div>
 
-<div class="product-form">
-  {% form 'product', product %}
-    {% assign current_variant = product.selected_or_first_available_variant %}
+  <div class="product-info">
+    <h1>{{ product.title | escape }}</h1>
 
-    <select name="id">
-      {% for variant in product.variants %}
-        <option
-          value="{{ variant.id }}"
-          {% if variant == current_variant %}
-            selected="selected"
+    <div
+      class="product-price"
+    >
+      <div class="product-price__badges" data-product-badges>
+        {% render 'product-badges', variant: current_variant %}
+      </div>
+
+      <p data-product-price>{{ current_variant.price | money }}</p>
+
+      <s data-product-compare hidden></s>
+    </div>
+
+    <div class="product-description">
+      {{ product.description }}
+    </div>
+  </div>
+
+  <div class="product-form">
+    {% form 'product', product %}
+      <label for="ProductVariant-{{ section.id }}">Variant</label>
+
+      <select
+        id="ProductVariant-{{ section.id }}"
+        name="id"
+        data-product-variant
+      >
+        {% for variant in product.variants %}
+          {% assign variant_on_sale = false %}
+
+          {% if variant.compare_at_price > variant.price %}
+            {% assign variant_on_sale = true %}
           {% endif %}
-        >
-          {{ variant.title }} - {{ variant.price | money }}
-        </option>
+
+          <option
+            value="{{ variant.id }}"
+            data-price="{{ variant.price | money | escape }}"
+            data-compare-price="{% if variant_on_sale %}{{ variant.compare_at_price | money | escape }}{% endif %}"
+            data-on-sale="{{ variant_on_sale }}"
+            data-available="{{ variant.available }}"
+
+            {% if variant.id == current_variant.id %}
+              selected="selected"
+            {% endif %}
+            {% unless variant.available %}
+              disabled
+            {% endunless %}
+          >
+            {{ variant.title | escape }} - {{ variant.price | money }}
+            {% unless variant.available %} - Sold out{% endunless %}
+          </option>
+        {% endfor %}
+      </select>
+
+      {% for variant in product.variants %}
+        <template data-variant-badges="{{ variant.id }}">
+          {% render 'product-badges', variant: variant %}
+        </template>
       {% endfor %}
-    </select>
 
-    <input type="text" name="quantity" min="1" value="1">
+      <label for="ProductQuantity-{{ section.id }}">Quantity</label>
+      <input
+        id="ProductQuantity-{{ section.id }}"
+        type="number"
+        name="quantity"
+        min="1"
+        value="1"
+      >
 
-    <input type="submit" value="Add to cart">
-    {{ form | payment_button }}
-  {% endform %}
+      <input type="submit" value="Add to cart">
+      {{ form | payment_button }}
+    {% endform %}
+  </div>
+
+  {% if related_count > 0 %}
+    <section class="product-related">
+      <h2>{{ 'products.related_products' | t }}</h2>
+
+      <div class="product-related__grid">
+        {% assign rendered_related = 0 %}
+
+        {% for related_product in related_collection.products %}
+          {% unless related_product.id == product.id %}
+            {% assign related_variant = related_product.selected_or_first_available_variant %}
+
+            {% render 'product-card',
+              product: related_product,
+              variant: related_variant,
+              loading: 'lazy'
+            %}
+
+            {% assign rendered_related = rendered_related | plus: 1 %}
+
+            {% if rendered_related >= 4 %}
+              {% break %}
+            {% endif %}
+          {% endunless %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endif %}
 </div>
+
+<script>
+  (() => {
+    const productPage = document.querySelector('[data-product-page]');
+
+    if (!productPage) return;
+
+    const variantSelect = productPage.querySelector('[data-product-variant]');
+    const priceElement = productPage.querySelector('[data-product-price]');
+    const compareElement = productPage.querySelector('[data-product-compare]');
+    const badgesElement = productPage.querySelector('[data-product-badges]');
+
+    if (!variantSelect || !priceElement || !compareElement || !badgesElement) return;
+
+    const updateVariantDisplay = () => {
+      const option = variantSelect.selectedOptions[0];
+
+      if (!option) return;
+
+      priceElement.textContent = option.dataset.price;
+
+      const onSale = option.dataset.onSale === 'true';
+      const comparePrice = option.dataset.comparePrice;
+
+      compareElement.textContent = comparePrice || '';
+      compareElement.hidden = !onSale;
+
+      const badgeTemplate = Array.from(
+        productPage.querySelectorAll('[data-variant-badges]')
+      ).find((template) => template.dataset.variantBadges === option.value);
+
+      badgesElement.replaceChildren();
+
+      if (badgeTemplate) {
+        badgesElement.append(badgeTemplate.content.cloneNode(true));
+      }
+    };
+
+    variantSelect.addEventListener('change', updateVariantDisplay);
+  })();
+</script>
+
+{% stylesheet %}
+  .product-related {
+    margin-block: 3rem;
+  }
+
+  .product-related__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  @media screen and (min-width: 750px) {
+    .product-related__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .product-price {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
