@@ -1,0 +1,180 @@
+{% comment %}
+  Displays a paginated inventory audit for every product in a collection.
+  Uses the same variant selection and badge snippet as the product cards.
+{% endcomment %}
+
+<h1>{{ 'collections.audit.title' | t }}</h1>
+
+{% paginate collection.products by 12 %}
+
+  {% assign showing_start = paginate.current_offset | plus: 1 %}
+  {% assign showing_end = paginate.current_offset | plus: paginate.page_size %}
+
+  {% if showing_end > collection.products_count %}
+    {% assign showing_end = collection.products_count %}
+  {% endif %}
+
+  {% if collection.products_count > 0 %}
+    <p class="audit-showing">
+      {{ 'collections.showing' | t: start: showing_start, end: showing_end, total: collection.products_count }}
+    </p>
+  {% endif %}
+
+  <div class="audit-table-wrapper">
+    <table class="audit-table">
+      <thead>
+        <tr>
+          <th scope="col">{{ 'collections.audit.product' | t }}</th>
+          <th scope="col">{{ 'collections.audit.variant' | t }}</th>
+          <th scope="col">{{ 'collections.audit.tracked' | t }}</th>
+          <th scope="col">{{ 'collections.audit.quantity' | t }}</th>
+          <th scope="col">{{ 'collections.audit.policy' | t }}</th>
+          <th scope="col">{{ 'collections.audit.availability' | t }}</th>
+          <th scope="col">{{ 'products.badges.sale' | t }} / {{ 'products.badges.sold_out' | t }}</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for product in collection.products %}
+          {% assign audit_variant = product.selected_or_first_available_variant %}
+
+          <tr>
+            <td>
+              <a href="{{ product.url }}">
+                {{ product.title | escape }}
+              </a>
+            </td>
+
+            <td>{{ audit_variant.title | escape }}</td>
+
+            <td>
+              {% if audit_variant.inventory_management != blank %}
+                {{ 'collections.audit.tracked_yes' | t }}
+              {% else %}
+                {{ 'collections.audit.tracked_no' | t }}
+              {% endif %}
+            </td>
+
+            <td>
+              {% if audit_variant.inventory_management != blank %}
+                {{ audit_variant.inventory_quantity }}
+              {% else %}
+                {{ 'collections.audit.tracked_no' | t }}
+              {% endif %}
+            </td>
+
+            <td>
+              {% if audit_variant.inventory_policy == 'continue' %}
+                {{ 'collections.audit.policy_continue' | t }}
+              {% else %}
+                {{ 'collections.audit.policy_deny' | t }}
+              {% endif %}
+            </td>
+
+            <td>
+              {% if audit_variant.available %}
+                {{ 'collections.audit.yes' | t }}
+              {% else %}
+                {{ 'collections.audit.no' | t }}
+              {% endif %}
+            </td>
+
+            <td>
+              {% render 'product-badges', variant: audit_variant %}
+            </td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="7">
+              {{ 'collections.audit.empty' | t }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  {% if paginate.pages > 1 %}
+    <nav class="audit-pagination" aria-label="{{ 'collections.pagination.label' | t }}">
+      <ul>
+        {% if paginate.previous %}
+          <li>
+            <a href="{{ paginate.previous.url }}">
+              {{ 'collections.pagination.previous' | t }}
+            </a>
+          </li>
+        {% endif %}
+
+        {% for part in paginate.parts %}
+          <li>
+            {% if part.is_link %}
+              <a href="{{ part.url }}">{{ part.title }}</a>
+            {% else %}
+              <span {% if part.title == paginate.current_page %}aria-current="page"{% endif %}>
+                {{ part.title }}
+              </span>
+            {% endif %}
+          </li>
+        {% endfor %}
+
+        {% if paginate.next %}
+          <li>
+            <a href="{{ paginate.next.url }}">
+              {{ 'collections.pagination.next' | t }}
+            </a>
+          </li>
+        {% endif %}
+      </ul>
+    </nav>
+  {% endif %}
+
+{% endpaginate %}
+
+{% stylesheet %}
+  .audit-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  .audit-table th,
+  .audit-table td {
+    padding: 0.85rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    vertical-align: top;
+  }
+
+  .audit-table th {
+    font-weight: 700;
+  }
+
+  .audit-table a {
+    text-decoration: underline;
+  }
+
+  .audit-pagination ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  .audit-pagination [aria-current='page'] {
+    font-weight: bold;
+    text-decoration: underline;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Collection audit",
+  "settings": []
+}
+{% endschema %}
