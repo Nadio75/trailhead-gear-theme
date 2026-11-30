@@ -29,13 +29,29 @@
                   },
     "collections":  {
                         "title":  "Collections",
-                        "showing":  "Showing {{ start }}–{{ end }} of {{ total }}",
+                        "showing":  "Showing {{ start }}â€“{{ end }} of {{ total }}",
                         "empty":  "No products found in this collection.",
                         "pagination":  {
                                            "label":  "Collection pages",
                                            "previous":  "Previous page",
                                            "next":  "Next page"
-                                       }
+                                       },
+                        "audit":  {
+                                      "title":  "Product inventory audit",
+                                      "product":  "Product",
+                                      "variant":  "Card variant",
+                                      "tracked":  "Stock tracked",
+                                      "quantity":  "Inventory quantity",
+                                      "policy":  "Out-of-stock policy",
+                                      "availability":  "Available",
+                                      "yes":  "Yes",
+                                      "no":  "No",
+                                      "tracked_yes":  "Tracked",
+                                      "tracked_no":  "Not tracked",
+                                      "policy_deny":  "Deny",
+                                      "policy_continue":  "Continue selling",
+                                      "empty":  "No products to audit."
+                                  }
                     },
     "gift_card":  {
                       "add_to_apple_wallet":  "Add to Apple Wallet",
