@@ -158,3 +158,141 @@ Visit our [CONTRIBUTING.md](./CONTRIBUTING.md) for a detailed overview of our pr
 ## License
 
 Skeleton Theme is open-sourced under the [MIT](./LICENSE.md) License.
+
+
+
+---
+
+# Trailhead Gear
+
+Custom Shopify theme for Trailhead Gear, an outdoor and hiking equipment store.
+
+## Run it
+
+### Requirements
+
+- Node.js 22.12 or newer
+- Shopify CLI 5.0.1
+- Shopify Liquid VS Code extension
+- Access to the Trailhead Gear Shopify development store
+
+### Start the development preview
+
+From the theme directory, run:
+
+```powershell
+shopify theme dev --store=trailhead-gear-uitwigth.myshopify.com
+```
+
+The development store is password-protected. Enter the storefront password when requested. Never commit or publish the password.
+
+### Product source
+
+The store's 30 products and 54 variants were imported from the instructor-provided `trailhead-gear-products.csv` file.
+
+## Theme decisions
+
+### 1. Which variant does a card describe?
+
+Every card uses `product.selected_or_first_available_variant`. The displayed price, compare-at price and badges all come from that same variant.
+
+- **Summit Down Jacket:** Size S is sold out, so the first available variant is M. The card describes size M, priced at R2,499, with 2 left.
+- **Fynbos Fleece:** The first available variant is S at R999, so the default card does not show a Sale badge. Size L is discounted from R999 to R799, so a card describing L should show Sale.
+
+This prevents a card from combining the price of one size with the sale or inventory status of another.
+
+### 2. Stock and badge rules
+
+| Inventory situation | Card display |
+|---|---|
+| Tracked, 1 left, deny selling past zero | Only 1 left |
+| Tracked, 4 left, deny selling past zero | Only 4 left |
+| Tracked, 5 left, deny selling past zero | No low-stock badge |
+| Tracked, 0 left, deny selling past zero | Sold out |
+| Inventory not tracked | No stock badge |
+| Tracked, 0 left, continue selling | No stock badge; available for back-order |
+| On sale and low stock | Sale, then Only N left |
+
+A card can show two badges when both conditions apply. Sale appears first, followed by the low-stock badge.
+
+The low-stock condition requires tracked inventory, a deny policy and a quantity from 1 to 4. A sold-out variant is not labelled low stock.
+
+### 3. Low-stock threshold
+
+The threshold is 5, meaning low stock is strictly below 5 and above zero.
+
+The threshold will live in one place in `snippets/product-badges.liquid`. If the threshold changes from under 5 to under 3, only that snippet needs to change.
+
+### 4. Translation decisions
+
+Shopper-facing text belongs in `locales/en.default.json`, not directly in Liquid markup.
+
+Translation keys will cover:
+
+- Badge labels: Sale, Sold out and Only N left.
+- Product categories: Jacket, Tent, Boots, Pack and Accessory.
+- Collection results: Showing X–Y of Z.
+- Collection pagination: Previous, Next and page labels.
+- Empty collection message.
+- Product page related-products heading: Also in this collection.
+
+The low-stock message uses one pluralised translation key with `one` and `other` forms. The showing-results message uses values for the first item, last item and total count.
+
+### 5. Responsive card images
+
+The collection grid will use two columns on phones, three on tablets and four on larger screens.
+
+| Screen | Approximate card width |
+|---|---:|
+| Phone | 50vw |
+| Tablet | 33vw |
+| Laptop/desktop | 25vw |
+
+Image widths requested: 240, 360, 480, 720 and 960 pixels.
+
+The responsive `sizes` value will be:
+
+`(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw`
+
+The first four cards will load eagerly to cover the first row on a four-column desktop layout. Remaining cards will load lazily.
+
+When a product has no featured image, the card will display a Shopify placeholder SVG rather than a broken image.
+
+### 6. Theme file architecture
+
+| File or folder | Responsibility |
+|---|---|
+| `layout/` | Overall page layout |
+| `templates/` | JSON page templates, including the alternate audit template |
+| `sections/collection.liquid` | Collection heading, pagination and product grid |
+| `sections/product.liquid` | Product details, selected variant and related products |
+| `sections/` audit section | Inventory audit table |
+| `snippets/product-card.liquid` | Reusable, documented product card |
+| `snippets/product-badges.liquid` | Single source of truth for sale and inventory badges |
+| `locales/en.default.json` | Shopper-facing translated text |
+| `config/` | Theme settings and merchant customisation values |
+
+The inventory audit will use `templates/collection.audit.json` as an alternate collection template. This keeps audit information separate from the normal customer-facing collection page. It can be accessed through `/collections/all?view=audit` without changing the standard collection template.
+
+### 7. Git workflow
+
+Development work takes place on the `assignment-13-1` branch. The `main` branch is connected to the unpublished Shopify theme.
+
+Before pushing or opening a pull request:
+
+1. Check the working tree and commit local changes.
+2. Pull or fetch the latest changes from `main`.
+3. Merge or rebase `main` into `assignment-13-1` when required.
+4. Preserve merchant theme-editor commits and their settings in `config/settings_data.json`.
+5. Run Theme Check and review the final changes.
+6. Push the assignment branch and open a pull request into `main`.
+
+Work should not be pushed directly to `main`.
+
+### 8. Theme Check limitations
+
+Theme Check helps identify Liquid and theme problems, including missing translation keys, deprecated tags and unused assignments.
+
+The terminal Theme Check does not validate whether every argument required by a rendered snippet has been passed correctly. A missing `product` argument can therefore escape the CLI check.
+
+Render arguments will also be reviewed manually in the code, using LiquidDoc documentation and storefront preview testing. The final theme must pass `shopify theme check` without disabling rules or leaving offenses unresolved.
