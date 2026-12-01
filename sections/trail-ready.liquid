@@ -1,4 +1,4 @@
-<section
+﻿<section
   class="trail-ready trail-ready--{{ section.settings.layout }} color-{{ section.settings.color_scheme.id }}"
   style="
     --trail-background: {{ section.settings.color_scheme.settings.background }};
@@ -63,6 +63,12 @@
 
   .trail-ready .group--horizontal > * {
     flex: 1 1 0;
+  }
+
+  .trail-ready .group--horizontal > .gear-pick {
+    flex: 0 0 28rem;
+    width: 28rem;
+    max-width: 28rem;
   }
 
   .trail-ready .button-block__link {
@@ -269,3 +275,5 @@
   ]
 }
 {% endschema %}
+
+
