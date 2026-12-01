@@ -1,0 +1,45 @@
+{% doc %}
+  Displays an editable heading for a Trail-ready section.
+{% enddoc %}
+
+{% if block.settings.heading != blank %}
+  <div class="heading-block" {{ block.shopify_attributes }}>
+    <h2>{{ block.settings.heading | escape }}</h2>
+  </div>
+{% elsif request.design_mode %}
+  <div class="heading-block heading-block--placeholder" {{ block.shopify_attributes }}>
+    Add a heading
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .heading-block h2 {
+    margin: 0;
+    line-height: 1.2;
+  }
+
+  .heading-block--placeholder {
+    padding: 1rem;
+    border: 1px dashed currentColor;
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.heading",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Ready for the trail?"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.heading"
+    }
+  ]
+}
+{% endschema %}
