@@ -1,4 +1,4 @@
-﻿# Trailhead Gear â€” Cards That Tell the Truth
+# Trailhead Gear â€” Cards That Tell the Truth
 
 A custom Shopify theme for Trailhead Gear, an outdoor and hiking equipment store. The theme focuses on accurate variant-level pricing and inventory badges, reusable product cards, paginated collection pages, an inventory audit page, and related products.
 
@@ -289,7 +289,7 @@ Manual testing will therefore include:
 - Checking desktop and mobile layouts.
 - Checking colour contrast.
 - Comparing saved setting IDs and merchant page data before and after changes.
-- Asking a partner who has not seen the code to build the required homepage independently.
+- Independent partner testing was planned but not conducted. The developer-led review and its limitations are recorded in docs/developer-usability-review.md and docs/partner-usability-test.md.
 
 ## 3. Legacy badge analysis
 
@@ -467,7 +467,7 @@ The final branch should be `assignment-13-1`, with no unintended uncommitted cha
 - A development theme is not a permanent backup. The Git repository is the durable copy of the theme.
 - The storefront password is intentionally excluded from this repository.
 
-## 7. Submission
+## 7. Assignment 13.1 submission (historical)
 
 The assignment is submitted through a pull request:
 
@@ -478,3 +478,84 @@ The assignment is submitted through a pull request:
 The pull request should include the preview link and evidence for the collection pages, empty collection, inventory audit, threshold change, product page, merchant edit and Git history, together with the four deliberate Theme Check demonstrations.
 
 The final branch must pass Theme Check and contain no temporary test changes or storefront credentials.
+
+---
+
+## 8. Assignment 13.2 - Implementation, verification and submission
+
+### Theme Editor implementation
+
+Assignment 13.2 adds merchant-editable homepage content through the Shopify Theme Editor.
+
+The implementation includes:
+
+- Trail-ready section with stacked and split layouts.
+- Contained and full-width section options.
+- Configurable top and bottom spacing.
+- Trail Light and Night Camp colour schemes.
+- Heading, text, image, button, stat and Gear Pick theme blocks.
+- Nested stat blocks inside a group.
+- Trail Stats and Image and Story presets.
+- Reusable product-card rendering for Gear Pick.
+
+### Responsive design
+
+The desktop and mobile previews were inspected in the Shopify Theme Editor.
+
+A mobile-specific adjustment was added to `blocks/stat.liquid` so that statistic values such as `1.6 kg`, `50 L` and `100 km` fit on one line at mobile widths. Desktop typography remains unchanged.
+
+### Verification results
+
+| Check | Result | Evidence |
+|---|---|---|
+| Shopify Theme Check | Passed: 49 files, zero offenses | Terminal output |
+| Trail Light colour scheme | Verified | Theme Editor preview |
+| Night Camp colour scheme | Verified | Theme Editor preview |
+| Stacked and Split layouts | Visually verified | Theme Editor preview |
+| Trail Stats preset | Verified | Theme Editor preview |
+| Image and Story preset | Verified | Theme Editor preview |
+| Gear Pick product display | Verified | Daypack 25 L, R899.00 |
+| Nested stat block rendering | Verified | Three statistics displayed |
+| Desktop layout | Verified | Desktop preview screenshots |
+| Mobile layout | Verified | Mobile preview screenshots |
+| Mobile statistic responsiveness | Verified | Updated mobile preview |
+
+### Compatibility and saved settings
+
+The existing `config/settings_schema.json` was not changed. The legacy `background_color` and `foreground_color` setting definitions remain present.
+
+The Shopify-generated comment at the beginning of `config/settings_data.json` was removed because JSON does not support comments. The remaining JSON was validated, and Shopify Theme Check passed afterward.
+
+### Usability review and limitations
+
+The review was developer-led. Independent partner testing was not conducted.
+
+The following checks remain incomplete:
+
+- Empty-state behaviour has not been fully tested.
+- Changing the Gear Pick product selection and verifying the resulting storefront update has not been independently tested.
+
+The review records are available in:
+
+- `docs/developer-usability-review.md`
+- `docs/partner-usability-test.md`
+- `docs/issue-log.md`
+
+### Assignment 13.2 submission
+
+- **Repository:** `Nadio75/trailhead-gear-theme`
+- **Source branch:** `assignment-13-2`
+- **Target branch:** `main`
+- **Shopify theme:** Unpublished draft theme `190732009547`
+
+Before submitting:
+
+1. Run `shopify theme check`.
+2. Run `git diff --check`.
+3. Confirm the current branch is `assignment-13-2`.
+4. Review all changed files and remove temporary test artifacts.
+5. Commit the completed Assignment 13.2 work.
+6. Push the branch and create a pull request targeting `main`.
+7. Include desktop and mobile Theme Editor screenshots as evidence.
+
+Do not publish the draft theme as part of this submission.
