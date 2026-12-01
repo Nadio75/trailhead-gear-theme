@@ -77,7 +77,7 @@
         "layout": "stacked",
         "section_width": "contained",
         "split_gap": 32,
-        "color_scheme": "",
+        "color_scheme": "scheme-2",
         "spacing_top": 48,
         "spacing_bottom": 48
       }
