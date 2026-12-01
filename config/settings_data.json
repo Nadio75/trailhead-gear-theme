@@ -1,15 +1,37 @@
-/*
+﻿/*
  * ------------------------------------------------------------
  * IMPORTANT: The contents of this file are auto-generated.
  *
  * This file may be updated by the Shopify admin theme editor
  * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
+ * made may be overwritten.
  * ------------------------------------------------------------
  */
 {
-  "current": {
-    "max_page_width": "110rem",
-    "content_for_index": []
-  }
+    "current":  {
+                    "max_page_width":  "110rem",
+                    "content_for_index":  [
+
+                                          ],
+                    "color_schemes":  {
+                                          "scheme-1":  {
+                                                           "settings":  {
+                                                                            "button_label":  "#FFFFFF",
+                                                                            "background":  "#F0F4ED",
+                                                                            "background_gradient":  "",
+                                                                            "text":  "#1C2922",
+                                                                            "button":  "#245B45"
+                                                                        }
+                                                       },
+                                          "scheme-2":  {
+                                                           "settings":  {
+                                                                            "button_label":  "#142D27",
+                                                                            "background":  "#142D27",
+                                                                            "background_gradient":  "",
+                                                                            "text":  "#FFFFFF",
+                                                                            "button":  "#D6E8A5"
+                                                                        }
+                                                       }
+                                      }
+                }
 }
