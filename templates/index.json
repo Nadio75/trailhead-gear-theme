@@ -74,7 +74,7 @@
           "type": "heading",
           "static": true,
           "settings": {
-            "heading": "Built for the trail"
+            "heading": "Built for the trails"
           },
           "blocks": {}
         }
@@ -84,10 +84,10 @@
       ],
       "name": "Trail Stats",
       "settings": {
-        "layout": "stacked",
-        "section_width": "contained",
+        "layout": "split",
+        "section_width": "full",
         "split_gap": 32,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "spacing_top": 48,
         "spacing_bottom": 48
       }
