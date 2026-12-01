@@ -20,6 +20,15 @@
             "padding": 16
           },
           "blocks": {
+            "button_bXhJxN": {
+              "type": "button",
+              "name": "t:general.button",
+              "settings": {
+                "button_label": "Explore Camping",
+                "button_link": "shopify://collections/camping"
+              },
+              "blocks": {}
+            },
             "gear_pick_93aRf8": {
               "type": "gear-pick",
               "name": "t:general.gear_pick",
@@ -54,6 +63,7 @@
             }
           },
           "block_order": [
+            "button_bXhJxN",
             "gear_pick_93aRf8",
             "stat_68yBHp",
             "stat_XtkWQf",
