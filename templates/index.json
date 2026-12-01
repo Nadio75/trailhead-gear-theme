@@ -72,9 +72,75 @@
         "spacing_top": 48,
         "spacing_bottom": 48
       }
+    },
+    "trail_ready_GD76jE": {
+      "type": "trail-ready",
+      "blocks": {
+        "image_H8nbPi": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/camp.jpg",
+            "alt_text": "Tent beside a lakeside campsite at sunset, surrounded by trees and greenery."
+          },
+          "blocks": {}
+        },
+        "group_xTwjUF": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0
+          },
+          "blocks": {
+            "text_VQefGU": {
+              "type": "text",
+              "settings": {
+                "text": "Gear that goes further with you.",
+                "text_style": "text--title",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "button_6hB9eC": {
+              "type": "button",
+              "settings": {
+                "button_label": "Explore footwear",
+                "button_link": "shopify://collections/footwear"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_VQefGU",
+            "button_6hB9eC"
+          ]
+        },
+        "trail-ready-heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "Find your next adventure"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "image_H8nbPi",
+        "group_xTwjUF"
+      ],
+      "name": "Image and Story",
+      "settings": {
+        "layout": "split",
+        "section_width": "contained",
+        "split_gap": 32,
+        "color_scheme": "",
+        "spacing_top": 48,
+        "spacing_bottom": 48
+      }
     }
   },
   "order": [
-    "trail_ready_jmryyB"
+    "trail_ready_jmryyB",
+    "trail_ready_GD76jE"
   ]
 }
