@@ -1,0 +1,85 @@
+{% doc %}
+  Displays a trail gear statistic with a prominent value and descriptive label.
+  Intended to be placed inside a group block.
+{% enddoc %}
+
+{% if block.settings.value != blank and block.settings.label != blank %}
+  <div class="stat" {{ block.shopify_attributes }}>
+    <div class="stat__content">
+      <p class="stat__value">{{ block.settings.value | escape }}</p>
+      <p class="stat__label">{{ block.settings.label | escape }}</p>
+    </div>
+  </div>
+{% elsif request.design_mode %}
+  <div class="stat" {{ block.shopify_attributes }}>
+    <div class="stat__placeholder">
+      Add a statistic value and label
+    </div>
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .stat {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    text-align: center;
+  }
+
+  .stat__value {
+    font-size: clamp(1.75rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .stat__label {
+    margin-top: 0.5rem;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .stat__placeholder {
+    padding: 1rem;
+    border: 1px dashed currentColor;
+    text-align: center;
+    opacity: 0.7;
+  }
+
+  /* STAT MOBILE RESPONSIVE FIX */
+  @media screen and (max-width: 749px) {
+    .stat__value {
+      font-size: clamp(1.25rem, 5vw, 1.6rem);
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .stat__label {
+      font-size: 0.875rem;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.stat",
+  "settings": [
+    {
+      "type": "text",
+      "id": "value",
+      "label": "t:labels.value",
+      "default": "1.6 kg"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:labels.stat_label",
+      "default": "Pack weight"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.stat"
+    }
+  ]
+}
+{% endschema %}

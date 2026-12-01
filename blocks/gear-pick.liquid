@@ -1,0 +1,60 @@
+{% doc %}
+  Displays a merchant-selected product using the reusable Trailhead Gear product card.
+{% enddoc %}
+
+{% if block.settings.product != blank %}
+  {% assign selected_variant = block.settings.product.selected_or_first_available_variant %}
+
+  {% if selected_variant != blank %}
+    <div class="gear-pick" {{ block.shopify_attributes }}>
+      {% render 'product-card',
+        product: block.settings.product,
+        variant: selected_variant,
+        loading: 'lazy'
+      %}
+    </div>
+  {% elsif request.design_mode %}
+    <div class="gear-pick gear-pick--placeholder" {{ block.shopify_attributes }}>
+      The selected product has no available variant
+    </div>
+  {% endif %}
+{% elsif request.design_mode %}
+  <div class="gear-pick gear-pick--placeholder" {{ block.shopify_attributes }}>
+    Select a product for your gear pick
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .gear-pick {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .gear-pick--placeholder {
+    display: grid;
+    min-height: 180px;
+    place-items: center;
+    padding: 1rem;
+    border: 1px dashed currentColor;
+    text-align: center;
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.gear_pick",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:labels.product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.gear_pick"
+    }
+  ]
+}
+{% endschema %}

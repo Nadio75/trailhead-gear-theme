@@ -1,0 +1,52 @@
+{% doc %}
+  Displays an image selected by the merchant.
+{% enddoc %}
+
+{% if block.settings.image != blank %}
+  <div class="image-block" {{ block.shopify_attributes }}>
+    {{ block.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: block.settings.alt_text }}
+  </div>
+{% elsif request.design_mode %}
+  <div class="image-block image-block--placeholder" {{ block.shopify_attributes }}>
+    Select an image
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .image-block img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .image-block--placeholder {
+    display: grid;
+    min-height: 180px;
+    place-items: center;
+    border: 1px dashed currentColor;
+    opacity: 0.7;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.image",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "text",
+      "id": "alt_text",
+      "label": "t:labels.alt_text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:general.image"
+    }
+  ]
+}
+{% endschema %}

@@ -1,4 +1,4 @@
-# Trailhead Gear — Cards That Tell the Truth
+# Trailhead Gear â€” Cards That Tell the Truth
 
 A custom Shopify theme for Trailhead Gear, an outdoor and hiking equipment store. The theme focuses on accurate variant-level pricing and inventory badges, reusable product cards, paginated collection pages, an inventory audit page, and related products.
 
@@ -50,7 +50,7 @@ Two products have real product photographs with alt text. The other products int
 
 ## 2. Theme decisions
 
-### Question 1 — Which variant does a card describe?
+### Question 1 â€” Which variant does a card describe?
 
 Every product card uses:
 
@@ -67,7 +67,7 @@ Examples:
 
 This keeps the price and badges consistent with the same variant.
 
-### Question 2 — Stock and badge rules
+### Question 2 â€” Stock and badge rules
 
 | Inventory situation | Expected card display |
 |---|---|
@@ -90,7 +90,7 @@ The low-stock rule requires all of the following:
 
 A sold-out variant must not also be described as low stock. A variant that can be back-ordered remains available and must not be labelled sold out.
 
-### Question 3 — Where does the low-stock threshold live?
+### Question 3 â€” Where does the low-stock threshold live?
 
 The threshold is five. Low stock means a quantity from one through four.
 
@@ -100,7 +100,7 @@ The threshold is defined once in:
 
 If the rule changes from under five to under three, only this snippet needs to change. The card, product page and audit page all reuse the same badge snippet instead of implementing their own inventory rules.
 
-### Question 4 — Translation decisions
+### Question 4 â€” Translation decisions
 
 Shopper-facing text is stored in `locales/en.default.json`, not hardcoded in Liquid markup.
 
@@ -115,7 +115,7 @@ The translation keys cover:
 
 The low-stock message uses one pluralised translation key with `one` and `other` forms. The collection result message receives the start, end and total values as translation variables.
 
-### Question 5 — Responsive product images
+### Question 5 â€” Responsive product images
 
 The collection grid uses two columns on phones, three on tablets and four on larger screens.
 
@@ -137,7 +137,7 @@ The first four cards load eagerly to cover the first row on a four-column deskto
 
 When a product has no featured image, the card uses Shopify's `placeholder_svg_tag` rather than displaying a broken image.
 
-### Question 6 — Theme file architecture
+### Question 6 â€” Theme file architecture
 
 | File or folder | Responsibility |
 |---|---|
@@ -159,7 +159,7 @@ The audit page uses `templates/collection.audit.json` as an alternate collection
 
 An alternate template is appropriate because the audit is a different presentation of a collection, not a replacement for the normal collection page.
 
-### Question 7 — Git workflow
+### Question 7 â€” Git workflow
 
 Development takes place on the `assignment-13-1` branch. The GitHub repository is:
 
@@ -185,7 +185,7 @@ The merchant saved a custom heading colour through the Shopify Theme Editor on t
 
 Shopify created commit:
 
-`48a06c0 — Update from Shopify for theme trailhead-gear-theme/main by Nadio Maja`
+`48a06c0 â€” Update from Shopify for theme trailhead-gear-theme/main by Nadio Maja`
 
 The verified custom CSS is:
 
@@ -202,6 +202,94 @@ The assignment branch history retains the Shopify commit as an ancestor. The hea
 The page-width merchant setting must also be verified before claiming that both requested merchant settings have been demonstrated.
 
 ---
+
+
+### Assignment 13.2 - Editor decisions
+
+These decisions guide the design of the theme blocks, colour schemes and Trail-ready section. The goal is to let a merchant build and rearrange a homepage through the Shopify Theme Editor without needing to edit code.
+
+#### 1. Block settings and empty states
+
+| Block | Settings | Empty-state behaviour |
+|---|---|---|
+| Heading | Heading text and heading size | Renders nothing when the heading is blank |
+| Text | Text content, text style and alignment | Renders nothing when the content is blank |
+| Image | Image selection and alternative text | Renders nothing when no image is selected |
+| Button | Label and link destination | Renders nothing when either is missing |
+| Stat | Value and label | Renders nothing when the value or label is missing |
+| Gear pick | Product selection | Renders nothing when no product is selected |
+
+Empty blocks must not leave blank boxes or unnecessary spacing on the storefront. In the Theme Editor, `request.design_mode` will be used to show a helpful placeholder or instruction where appropriate.
+
+#### 2. Where blocks can be used
+
+The Trail-ready section accepts theme blocks. The existing group theme block can contain nested theme blocks, allowing merchants to place stat blocks together in a row or column.
+
+Heading, text, image and button blocks provide general homepage content. Stat blocks are intended to be placed inside groups. Gear pick blocks display a selected product using the reusable product-card implementation from Assignment 13.1, including its product badges.
+
+Blocks will not be made private unless they are internal implementation components that merchants should not add directly.
+
+#### 3. Colour schemes
+
+The theme will provide two named colour schemes through a theme-wide `color_scheme_group`:
+
+- **Trail Light:** background `#F0F4ED`, text `#1C2922`, button `#245B45`, button text `#FFFFFF`.
+- **Night Camp:** background `#142D27`, text `#FFFFFF`, button `#D6E8A5`, button text `#142D27`.
+
+The selected scheme controls the section's background, text and button colours. Text and button combinations must maintain a contrast ratio of at least 4.5:1.
+
+The existing `background_color` and `foreground_color` settings will be retained for compatibility with existing theme settings. New homepage sections will use the colour scheme system.
+
+#### 4. Layout options
+
+Trail-ready will provide at least two layouts:
+
+- **Stacked:** content appears vertically in one column.
+- **Split:** content is arranged in two areas, suitable for image-and-text content.
+
+Settings that only apply to the split layout, such as image position, will only appear when that layout is selected. This keeps the editor simple and avoids showing irrelevant controls.
+
+Spacing will be configurable through section settings rather than hard-coded into individual content blocks.
+
+#### 5. Presets and starting configurations
+
+Trail-ready will include at least two presets:
+
+- **Trail Stats:** starts with a group containing three stat blocks.
+- **Image and Story:** starts with an image block, text block and button block.
+
+Presets provide useful starting layouts when a merchant adds a section. Merchants can then edit, remove, add and rearrange the blocks through the Theme Editor.
+
+#### 6. Restrictions
+
+The section heading is a fixed part of the section structure. The merchant can edit its text or hide it, but cannot remove it as a block or move it independently.
+
+The section will have a maximum of 12 merchant-managed blocks. This provides enough flexibility for typical homepage content while keeping the section manageable in the editor. Shopify's platform limits will also be respected.
+
+#### 7. Setting IDs and saved values
+
+Setting IDs are treated as part of the theme's compatibility contract. Once merchants have saved values against an ID, that ID must not be renamed or removed.
+
+Future changes must preserve existing IDs. If a new setting is needed, it will receive a new unique ID. Changes to the appearance or presentation of a setting must not unnecessarily change the ID that stores its value.
+
+This policy protects merchant customisations when the theme is updated.
+
+#### 8. Theme Check and manual testing
+
+Theme Check will be used to identify issues such as invalid Liquid, missing block references, invalid schema targets and missing schema translation keys.
+
+Theme Check cannot verify every merchant experience or detect every backwards-compatibility problem. In particular, changing a setting ID may cause saved merchant values to stop appearing without Theme Check reporting an error.
+
+Manual testing will therefore include:
+
+- Adding and removing sections and blocks in the Shopify Theme Editor.
+- Editing settings and checking that changes appear on the storefront.
+- Testing empty blocks in both the editor and storefront.
+- Testing nested stat blocks and both section layouts.
+- Checking desktop and mobile layouts.
+- Checking colour contrast.
+- Comparing saved setting IDs and merchant page data before and after changes.
+- Independent partner testing was planned but not conducted. The developer-led review and its limitations are recorded in docs/developer-usability-review.md and docs/partner-usability-test.md.
 
 ## 3. Legacy badge analysis
 
@@ -379,7 +467,7 @@ The final branch should be `assignment-13-1`, with no unintended uncommitted cha
 - A development theme is not a permanent backup. The Git repository is the durable copy of the theme.
 - The storefront password is intentionally excluded from this repository.
 
-## 7. Submission
+## 7. Assignment 13.1 submission (historical)
 
 The assignment is submitted through a pull request:
 
@@ -390,3 +478,84 @@ The assignment is submitted through a pull request:
 The pull request should include the preview link and evidence for the collection pages, empty collection, inventory audit, threshold change, product page, merchant edit and Git history, together with the four deliberate Theme Check demonstrations.
 
 The final branch must pass Theme Check and contain no temporary test changes or storefront credentials.
+
+---
+
+## 8. Assignment 13.2 - Implementation, verification and submission
+
+### Theme Editor implementation
+
+Assignment 13.2 adds merchant-editable homepage content through the Shopify Theme Editor.
+
+The implementation includes:
+
+- Trail-ready section with stacked and split layouts.
+- Contained and full-width section options.
+- Configurable top and bottom spacing.
+- Trail Light and Night Camp colour schemes.
+- Heading, text, image, button, stat and Gear Pick theme blocks.
+- Nested stat blocks inside a group.
+- Trail Stats and Image and Story presets.
+- Reusable product-card rendering for Gear Pick.
+
+### Responsive design
+
+The desktop and mobile previews were inspected in the Shopify Theme Editor.
+
+A mobile-specific adjustment was added to `blocks/stat.liquid` so that statistic values such as `1.6 kg`, `50 L` and `100 km` fit on one line at mobile widths. Desktop typography remains unchanged.
+
+### Verification results
+
+| Check | Result | Evidence |
+|---|---|---|
+| Shopify Theme Check | Passed: 49 files, zero offenses | Terminal output |
+| Trail Light colour scheme | Verified | Theme Editor preview |
+| Night Camp colour scheme | Verified | Theme Editor preview |
+| Stacked and Split layouts | Visually verified | Theme Editor preview |
+| Trail Stats preset | Verified | Theme Editor preview |
+| Image and Story preset | Verified | Theme Editor preview |
+| Gear Pick product display | Verified | Daypack 25 L, R899.00 |
+| Nested stat block rendering | Verified | Three statistics displayed |
+| Desktop layout | Verified | Desktop preview screenshots |
+| Mobile layout | Verified | Mobile preview screenshots |
+| Mobile statistic responsiveness | Verified | Updated mobile preview |
+
+### Compatibility and saved settings
+
+The existing `config/settings_schema.json` was not changed. The legacy `background_color` and `foreground_color` setting definitions remain present.
+
+The Shopify-generated comment at the beginning of `config/settings_data.json` was removed because JSON does not support comments. The remaining JSON was validated, and Shopify Theme Check passed afterward.
+
+### Usability review and limitations
+
+The review was developer-led. Independent partner testing was not conducted.
+
+The following checks remain incomplete:
+
+- Empty-state behaviour has not been fully tested.
+- Changing the Gear Pick product selection and verifying the resulting storefront update has not been independently tested.
+
+The review records are available in:
+
+- `docs/developer-usability-review.md`
+- `docs/partner-usability-test.md`
+- `docs/issue-log.md`
+
+### Assignment 13.2 submission
+
+- **Repository:** `Nadio75/trailhead-gear-theme`
+- **Source branch:** `assignment-13-2`
+- **Target branch:** `main`
+- **Shopify theme:** Unpublished draft theme `190732009547`
+
+Before submitting:
+
+1. Run `shopify theme check`.
+2. Run `git diff --check`.
+3. Confirm the current branch is `assignment-13-2`.
+4. Review all changed files and remove temporary test artifacts.
+5. Commit the completed Assignment 13.2 work.
+6. Push the branch and create a pull request targeting `main`.
+7. Include desktop and mobile Theme Editor screenshots as evidence.
+
+Do not publish the draft theme as part of this submission.

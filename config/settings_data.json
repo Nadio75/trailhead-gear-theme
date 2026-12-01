@@ -1,15 +1,26 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "current": {
     "max_page_width": "110rem",
-    "content_for_index": []
+    "content_for_index": [],
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#F0F4ED",
+          "background_gradient": "",
+          "text": "#1C2922",
+          "button": "#245B45",
+          "button_label": "#FFFFFF"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#142D27",
+          "background_gradient": "",
+          "text": "#FFFFFF",
+          "button": "#D6E8A5",
+          "button_label": "#142D27"
+        }
+      }
+    }
   }
 }

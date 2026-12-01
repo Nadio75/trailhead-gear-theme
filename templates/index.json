@@ -9,15 +9,157 @@
  */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "custom_css": [
-        "h1 {color: #166534;}"
+    "trail_ready_jmryyB": {
+      "type": "trail-ready",
+      "blocks": {
+        "group_TUBUGQ": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--horizontal",
+            "alignment": "flex-start",
+            "padding": 16
+          },
+          "blocks": {
+            "button_bXhJxN": {
+              "type": "button",
+              "name": "t:general.button",
+              "settings": {
+                "button_label": "Explore Camping",
+                "button_link": "shopify://collections/camping"
+              },
+              "blocks": {}
+            },
+            "gear_pick_93aRf8": {
+              "type": "gear-pick",
+              "name": "t:general.gear_pick",
+              "settings": {
+                "product": "daypack-25-l"
+              },
+              "blocks": {}
+            },
+            "stat_68yBHp": {
+              "type": "stat",
+              "settings": {
+                "value": "1.6 kg",
+                "label": "Pack weight"
+              },
+              "blocks": {}
+            },
+            "stat_XtkWQf": {
+              "type": "stat",
+              "settings": {
+                "value": "50 L",
+                "label": "Pack capacity"
+              },
+              "blocks": {}
+            },
+            "stat_f3etMC": {
+              "type": "stat",
+              "settings": {
+                "value": "100 km",
+                "label": "Trail tested"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "button_bXhJxN",
+            "gear_pick_93aRf8",
+            "stat_68yBHp",
+            "stat_XtkWQf",
+            "stat_f3etMC"
+          ]
+        },
+        "trail-ready-heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "Built for the trails"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "group_TUBUGQ"
       ],
-      "settings": {}
+      "name": "Trail Stats",
+      "settings": {
+        "layout": "split",
+        "section_width": "full",
+        "split_gap": 32,
+        "color_scheme": "scheme-1",
+        "spacing_top": 48,
+        "spacing_bottom": 48
+      }
+    },
+    "trail_ready_GD76jE": {
+      "type": "trail-ready",
+      "blocks": {
+        "image_H8nbPi": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/camp.jpg",
+            "alt_text": "Tent beside a lakeside campsite at sunset, surrounded by trees and greenery."
+          },
+          "blocks": {}
+        },
+        "group_xTwjUF": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--vertical",
+            "alignment": "flex-start",
+            "padding": 0
+          },
+          "blocks": {
+            "text_VQefGU": {
+              "type": "text",
+              "settings": {
+                "text": "Gear that goes further with you.",
+                "text_style": "text--title",
+                "alignment": "left"
+              },
+              "blocks": {}
+            },
+            "button_6hB9eC": {
+              "type": "button",
+              "settings": {
+                "button_label": "Explore footwear",
+                "button_link": "shopify://collections/footwear"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "text_VQefGU",
+            "button_6hB9eC"
+          ]
+        },
+        "trail-ready-heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "Find your next adventure"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "image_H8nbPi",
+        "group_xTwjUF"
+      ],
+      "name": "Image and Story",
+      "settings": {
+        "layout": "split",
+        "section_width": "contained",
+        "split_gap": 32,
+        "color_scheme": "",
+        "spacing_top": 48,
+        "spacing_bottom": 48
+      }
     }
   },
   "order": [
-    "main"
+    "trail_ready_jmryyB",
+    "trail_ready_GD76jE"
   ]
 }
