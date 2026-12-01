@@ -15,9 +15,74 @@
         "h1 {color: #166534;}"
       ],
       "settings": {}
+    },
+    "trail_ready_jmryyB": {
+      "type": "trail-ready",
+      "blocks": {
+        "group_TUBUGQ": {
+          "type": "group",
+          "settings": {
+            "layout_direction": "group--horizontal",
+            "alignment": "flex-start",
+            "padding": 16
+          },
+          "blocks": {
+            "stat_68yBHp": {
+              "type": "stat",
+              "settings": {
+                "value": "1.6 kg",
+                "label": "Pack weight"
+              },
+              "blocks": {}
+            },
+            "stat_XtkWQf": {
+              "type": "stat",
+              "settings": {
+                "value": "50 L",
+                "label": "Pack capacity"
+              },
+              "blocks": {}
+            },
+            "stat_f3etMC": {
+              "type": "stat",
+              "settings": {
+                "value": "100 km",
+                "label": "Trail tested"
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "stat_68yBHp",
+            "stat_XtkWQf",
+            "stat_f3etMC"
+          ]
+        },
+        "trail-ready-heading": {
+          "type": "heading",
+          "static": true,
+          "settings": {
+            "heading": "Built for the trail"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "group_TUBUGQ"
+      ],
+      "name": "Trail Stats",
+      "settings": {
+        "layout": "stacked",
+        "section_width": "contained",
+        "split_gap": 32,
+        "color_scheme": "",
+        "spacing_top": 48,
+        "spacing_bottom": 48
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "trail_ready_jmryyB"
   ]
 }
