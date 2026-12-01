@@ -20,6 +20,14 @@
             "padding": 16
           },
           "blocks": {
+            "gear_pick_93aRf8": {
+              "type": "gear-pick",
+              "name": "t:general.gear_pick",
+              "settings": {
+                "product": "daypack-25-l"
+              },
+              "blocks": {}
+            },
             "stat_68yBHp": {
               "type": "stat",
               "settings": {
@@ -46,6 +54,7 @@
             }
           },
           "block_order": [
+            "gear_pick_93aRf8",
             "stat_68yBHp",
             "stat_XtkWQf",
             "stat_f3etMC"
