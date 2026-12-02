@@ -1,0 +1,52 @@
+# Purpose: Retrieve products and their custom weight metafields.
+# Assignment 13.3: Identify products that still need warehouse weights.
+# Pagination: 20 products per page; use endCursor for the next page.
+# First-page verification: 20 products, all with weights; hasNextPage: true.
+# First-page cost: requested 12, actual 12.
+# Second-page verification: 10 products, all with weights; hasNextPage: false.
+# Second-page cost: requested 12, actual 7.
+
+query ProductWeights($first: Int!, $after: String) {
+  products(first: $first, after: $after) {
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+    edges {
+      node {
+        id
+        title
+        weight: metafield(namespace: "custom", key: "weight") {
+          value
+          type
+        }
+      }
+    }
+  }
+}
+
+# Purpose: Set custom.weight metafields on products in atomic batches.
+# Assignment 13.3: Demonstrate successful and rejected metafieldsSet writes.
+# Execution: Two successful batches of 15 metafields each.
+# Successful batch 1: requested cost 70, actual cost 70, userErrors: [].
+# Successful batch 2: requested cost 70, actual cost 70, userErrors: [].
+# Deliberate failure: -60 g was rejected as a negative value.
+# Atomicity evidence: The failed batch returned no saved metafields.
+# Correction: Trail Map weight changed to 60 g before retrying successfully.
+
+mutation SetProductWeights($metafields: [MetafieldsSetInput!]!) {
+  metafieldsSet(metafields: $metafields) {
+    metafields {
+      id
+      namespace
+      key
+      value
+      type
+    }
+    userErrors {
+      field
+      message
+      code
+    }
+  }
+}

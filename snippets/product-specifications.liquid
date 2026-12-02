@@ -1,0 +1,141 @@
+﻿{% comment %}
+  Displays product specifications stored in Shopify metafields.
+  Empty specifications are omitted automatically.
+{% endcomment %}
+
+{% liquid
+  assign product_weight = product.metafields.custom.weight.value
+  assign waterproof_rating = product.metafields.custom.waterproof_rating.value
+  assign materials = product.metafields.custom.materials.value
+  assign size_chart = product.metafields.custom.size_chart.value
+
+  assign has_specs = false
+
+  if product_weight != blank or waterproof_rating != blank or materials != blank or size_chart != blank
+    assign has_specs = true
+  endif
+%}
+
+{% if has_specs %}
+  <section class="product-specifications">
+    <h2>{{ 'products.specifications.title' | t }}</h2>
+
+    <dl class="product-specifications__list">
+      {% if product_weight != blank %}
+        <div class="product-specifications__item">
+          <dt>{{ 'products.specifications.weight' | t }}</dt>
+          <dd>{{ product_weight | weight_with_unit }}</dd>
+        </div>
+      {% endif %}
+
+      {% if waterproof_rating != blank %}
+        <div class="product-specifications__item">
+          <dt>{{ 'products.specifications.waterproof_rating' | t }}</dt>
+          <dd>{{ waterproof_rating | escape }}</dd>
+        </div>
+      {% endif %}
+
+      {% if materials != blank %}
+        <div class="product-specifications__item">
+          <dt>{{ 'products.specifications.materials' | t }}</dt>
+          <dd>
+            <ul>
+              {% for material in materials %}
+                <li>{{ material | escape }}</li>
+              {% endfor %}
+            </ul>
+          </dd>
+        </div>
+      {% endif %}
+    </dl>
+
+    {% if size_chart != blank %}
+      <div class="product-specifications__size-chart">
+        <h3>{{ size_chart.title.value | default: size_chart.system.handle | escape }}</h3>
+
+        <table>
+          <thead>
+            <tr>
+              <th>{{ 'products.specifications.size' | t }}</th>
+              {% if size_chart.chest.value != blank %}
+                <th>{{ 'products.specifications.chest' | t }}</th>
+              {% endif %}
+              {% if size_chart.waist.value != blank %}
+                <th>{{ 'products.specifications.waist' | t }}</th>
+              {% endif %}
+              {% if size_chart.hips.value != blank %}
+                <th>{{ 'products.specifications.hips' | t }}</th>
+              {% endif %}
+              {% if size_chart.foot_length.value != blank %}
+                <th>{{ 'products.specifications.foot_length' | t }}</th>
+              {% endif %}
+            </tr>
+          </thead>
+          <tbody>
+            {% for size in size_chart.sizes.value %}
+              <tr>
+                <td>{{ size | escape }}</td>
+                {% if size_chart.chest.value != blank %}
+                  <td>{{ size_chart.chest.value[forloop.index0] | escape }}</td>
+                {% endif %}
+                {% if size_chart.waist.value != blank %}
+                  <td>{{ size_chart.waist.value[forloop.index0] | escape }}</td>
+                {% endif %}
+                {% if size_chart.hips.value != blank %}
+                  <td>{{ size_chart.hips.value[forloop.index0] | escape }}</td>
+                {% endif %}
+                {% if size_chart.foot_length.value != blank %}
+                  <td>{{ size_chart.foot_length.value[forloop.index0] | escape }}</td>
+                {% endif %}
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </section>
+{% endif %}
+
+{% stylesheet %}
+  .product-specifications {
+    margin-block: 2rem;
+  }
+
+  .product-specifications__list {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .product-specifications__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem;
+    border-bottom: 1px solid currentColor;
+    padding-bottom: 0.75rem;
+  }
+
+  .product-specifications__item dt {
+    font-weight: 700;
+  }
+
+  .product-specifications__item dd {
+    margin: 0;
+  }
+
+  .product-specifications__size-chart {
+    overflow-x: auto;
+    margin-top: 1.5rem;
+  }
+
+  .product-specifications__size-chart table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .product-specifications__size-chart th,
+  .product-specifications__size-chart td {
+    padding: 0.75rem;
+    border: 1px solid currentColor;
+    text-align: left;
+  }
+{% endstylesheet %}

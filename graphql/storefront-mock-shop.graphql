@@ -1,0 +1,30 @@
+# Purpose: Query a sample shop through Shopify's Storefront API.
+# Assignment 13.3 Part 6: Compare public storefront data with Admin API data.
+# Endpoint: https://mock.shop/api
+# Authentication: No token required for mock.shop.
+# Cost: Requested 21 points. mock.shop did not return actualQueryCost.
+
+query MockShopProducts($first: Int!) {
+  shop {
+    name
+  }
+  products(first: $first) {
+    nodes {
+      id
+      title
+      handle
+      description
+      availableForSale
+      featuredImage {
+        url
+        altText
+      }
+      priceRange {
+        minVariantPrice {
+          amount
+          currencyCode
+        }
+      }
+    }
+  }
+}
