@@ -1,0 +1,109 @@
+{
+    "metafields":  [
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_01",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":750,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_02",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":1.8,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_03",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":2.1,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_04",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":450,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_05",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":300,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_06",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":90,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_07",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":400,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_08",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":20,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_09",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":520,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_10",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":480,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_11",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":1.4,\"unit\":\"kilograms\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_12",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":110,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_13",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":200,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_14",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":350,\"unit\":\"grams\"}"
+                       },
+                       {
+                           "ownerId":  "gid://shopify/Product/REPLACE_WITH_PRODUCT_ID_15",
+                           "namespace":  "custom",
+                           "key":  "weight",
+                           "type":  "weight",
+                           "value":  "{\"value\":60,\"unit\":\"grams\"}"
+                       }
+                   ]
+}

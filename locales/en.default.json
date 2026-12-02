@@ -88,6 +88,17 @@
                                         "pack":  "Pack",
                                         "accessory":  "Accessory"
                                     },
-                     "related_products":  "Also in this collection"
+                     "related_products":  "Also in this collection",
+                     "specifications":  {
+                                            "title":  "Product specifications",
+                                            "weight":  "Weight",
+                                            "waterproof_rating":  "Waterproof rating",
+                                            "materials":  "Materials",
+                                            "size":  "Size",
+                                            "chest":  "Chest",
+                                            "waist":  "Waist",
+                                            "hips":  "Hips",
+                                            "foot_length":  "Foot length"
+                                        }
                  }
 }
